@@ -1,0 +1,23 @@
+const $=id=>document.getElementById(id);
+$('health').addEventListener('input',()=> $('healthVal').textContent=$('health').value+'%');
+$('analyze').addEventListener('click',()=>{
+ const b=$('brawler').value,m=$('mode').value,h=+$('health').value,a=+$('ammo').value,e=+$('enemies').value,obj=$('objective').checked;
+ let tips=[`Brawler: ${b} · Modus: ${m}`];
+ if(h<=25)tips.push('KRITISCH: Sofort hinter Deckung zurückziehen. Keinen direkten Kampf beginnen; auf Regeneration warten.');
+ else if(h<=55)tips.push('VORSICHT: Defensiv spielen, Deckung nutzen und riskante Angriffe vermeiden.');
+ else tips.push('Leben stabil: Kontrolliert Druck aufbauen und gegnerische Reichweite beachten.');
+ if(a===0)tips.push('Keine Munition: Nicht angreifen. Sicher in Deckung nachladen.');
+ else if(a===1)tips.push('Nur ein Schuss: Für einen sicheren Treffer oder zur Verteidigung aufheben.');
+ else tips.push('Munition verfügbar: Nicht alle Schüsse ohne klares Ziel abgeben.');
+ if(e>=3)tips.push('Mehrere Gegner: Nicht allein hineingehen. Abstand halten und Team-Unterstützung suchen.');
+ else if(e===0)tips.push('Keine Gegner sichtbar: Position und Karte kontrollieren.');
+ else tips.push('Gegner in der Nähe: Deckung, Distanz und Fluchtweg prüfen.');
+ if(m==='Gem Grab'&&obj)tips.push('Juwelen-Träger: Überleben priorisieren und zum Team zurückziehen.');
+ else if(m==='Brawl Ball')tips.push('Brawl Ball: Passwege offen halten und nur mit Unterstützung zum Tor gehen.');
+ else if(m==='Showdown')tips.push('Showdown: Kämpfe gegen mehrere Gegner vermeiden und Giftwolke beachten.');
+ else if(m==='Heist')tips.push('Heist: Safe nur angreifen, wenn der Weg nicht durch Gegner blockiert ist.');
+ else if(m==='Hot Zone')tips.push('Hot Zone: Gemeinsam die Zone halten und Position nicht leichtfertig aufgeben.');
+ else tips.push('Beim Spielziel bleiben und Teammitglieder unterstützen.');
+ $('advice').textContent=tips.join('\\n\\n');
+});
+if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));

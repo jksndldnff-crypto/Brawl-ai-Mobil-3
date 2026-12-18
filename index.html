@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09090d"><link rel="manifest" href="manifest.json">
+<title>BRAWL AI MOBILE</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="eyebrow">MOBILE COMPANION</div><h1>BRAWL <span>AI</span></h1><p>DEIN TAKTISCHER SPIELASSISTENT</p><div class="status">● BEREIT</div></header>
+<main>
+<section><h2>SPIELEINSTELLUNGEN</h2><label>Brawler<select id="brawler"><option>Shelly</option><option>Colt</option><option>Nita</option><option>Bull</option><option>Jessie</option><option>Poco</option><option>Andere</option></select></label>
+<label>Spielmodus<select id="mode"><option>Gem Grab</option><option>Showdown</option><option>Brawl Ball</option><option>Heist</option><option>Hot Zone</option></select></label></section>
+<section><h2>DEINE SITUATION</h2>
+<label>Lebenspunkte <strong id="healthVal">75%</strong><input id="health" type="range" min="0" max="100" value="75"></label>
+<label>Munition<select id="ammo"><option value="0">0 – leer</option><option value="1">1 Schuss</option><option value="2" selected>2 Schüsse</option><option value="3">3 Schüsse</option></select></label>
+<label>Gegner in der Nähe<select id="enemies"><option value="0">Keine</option><option value="1">1 Gegner</option><option value="2" selected>2 Gegner</option><option value="3">3 Gegner</option><option value="4">4 oder mehr</option></select></label>
+<label class="check"><input id="objective" type="checkbox"> Ich trage das Spielziel / viele Juwelen</label>
+<button id="analyze">TAKTIK ANALYSIEREN</button>
+</section>
+<section><h2>KI-TAKTIK-EMPFEHLUNG</h2><div id="advice" class="advice">Gib deine Spielsituation ein und tippe auf „Taktik analysieren“.</div><small>Die Empfehlungen beruhen auf deinen manuellen Angaben. Keine Live-Erkennung oder automatische Steuerung.</small></section>
+<section><h2>SCHNELLE GRUNDREGELN</h2><ul><li>Nutze Deckung und vermeide offene Duelle.</li><li>Verschieße nicht alle Munition ohne klares Ziel.</li><li>Bei wenig Leben zurückziehen und regenerieren.</li><li>Spiele auf das Teamziel statt nur auf Kills.</li></ul></section>
+</main><footer>BRAWL AI MOBILE · PROTOTYP 1.0</footer>
+<script src="app.js"></script>
+</body></html>
